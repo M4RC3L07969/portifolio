@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0a0a;
+  --color-surface: #1e1a2b;
+  --color-surface-hover: #251f38;
+  --color-accent: #bb9af7;
+  --color-accent-dim: rgba(187, 154, 247, 0.15);
+  --color-text: #f5f3f9;
+  --color-text-muted: #9b93a8;
+  --color-border: #2a2438;
+
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/*
+ * Not routed through Tailwind's `--animate-*` theme token: a custom property
+ * declared at :root that itself references a per-element var (--duration) is
+ * resolved once at :root (where --duration doesn't exist) and that invalid
+ * result is what every element inherits, so `animation: var(--animate-orbit)`
+ * silently computed to `none` everywhere. Longhand properties set directly on
+ * the rule that targets the element don't have that problem.
+ */
+.animate-orbit {
+  animation-name: orbit;
+  animation-duration: calc(var(--duration) * 1s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px))
+      rotate(calc(var(--angle) * -1deg));
+  }
+  100% {
+    transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px))
+      rotate(calc((var(--angle) * -1deg) - 360deg));
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-orbit {
+    animation: none;
+  }
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
