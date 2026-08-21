@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { OrbitingCircles } from "./ui/orbiting-circles";
 import { techStack } from "../data/techStack";
 
@@ -43,12 +44,16 @@ function MarqueeRow({ items, reverse }) {
 }
 
 export default function TechStack() {
+  const { t } = useTranslation();
+
   return (
     <section id="tech-stack" className="py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-mono text-sm text-accent">02. My Tech Stack</h2>
+        <h2 className="font-mono text-sm text-accent">
+          {t("techStack.heading")}
+        </h2>
         <p className="mt-4 max-w-2xl text-lg text-text-muted">
-          Tecnologias que uso no dia a dia, de backend a banco de dados.
+          {t("techStack.description")}
         </p>
       </div>
 

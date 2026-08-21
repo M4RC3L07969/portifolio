@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "about": "Sobre",
+    "stack": "Stack",
+    "projects": "Projetos",
+    "contact": "Contato",
+    "openMenu": "Abrir menu"
+  },
+  "hero": {
+    "greeting": "Olá, eu sou",
+    "typewriter": [
+      "Estudante de Sistemas de Informação",
+      "Backend & APIs com Python",
+      "Aprendo construindo, não assistindo",
+      "Explorando LLMs e RAG"
+    ],
+    "bio": "Estudante de Sistemas de Informação no Rio de Janeiro. Trabalho principalmente com backend: Python, APIs e bancos de dados — e ultimamente venho construindo coisas com LLMs em cima de dados reais.",
+    "viewProjects": "Ver projetos",
+    "contact": "Contato"
+  },
+  "about": {
+    "heading": "01. Sobre mim",
+    "bio": "Sou estudante de Sistemas de Informação no Rio de Janeiro. Trabalho principalmente no backend: Python, APIs e bancos de dados. Ultimamente venho construindo coisas com LLMs em cima de dados reais — dado público costuma ser bagunçado, então a maior parte do trabalho acontece antes do modelo entrar em cena. Aprendo construindo projetos e descobrindo o que quebra.",
+    "items": {
+      "building": "uma API que coleta diários oficiais do governo, extrai dados estruturados do texto bruto e responde perguntas sobre eles através de um LLM.",
+      "learning": "async, injeção de dependência e testes em FastAPI.",
+      "exploring": "LLMs, RAG e bancos de dados vetoriais.",
+      "goal": "minha primeira oportunidade em IA aplicada ou backend orientado a dados."
+    }
+  },
+  "techStack": {
+    "heading": "02. My Tech Stack",
+    "description": "Tecnologias que uso no dia a dia, de backend a banco de dados."
+  },
+  "projects": {
+    "heading": "03. Projetos",
+    "description": "Alguns projetos que venho construindo para aprender na prática.",
+    "viewOnGitHub": "Ver no GitHub →",
+    "status": {
+      "inProgress": "Em andamento"
+    },
+    "items": {
+      "diario-oficial-rag": {
+        "description": "Question answering sobre diários oficiais do governo brasileiro. O pipeline coleta as publicações, extrai campos estruturados do texto bruto, indexa o conteúdo em um banco vetorial e responde perguntas através de um LLM, citando a publicação de origem."
+      },
+      "campo-minado": {
+        "description": "Implementação completa do Campo Minado em Java com interface Swing, múltiplos níveis de dificuldade, histórico de partidas e sistema de ranking."
+      }
+    }
+  },
+  "contact": {
+    "heading": "04. Contato",
+    "description": "Aberto a oportunidades em IA aplicada ou backend orientado a dados. Bora conversar.",
+    "footer": "© {{year}} Marcelo Maia. Feito com React & Tailwind CSS."
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "EN",
+    "pt": "PT"
+  }
+}

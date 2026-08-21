@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { SiGithub, SiGmail } from 'react-icons/si'
 import { FaLinkedin } from 'react-icons/fa6'
 
@@ -12,12 +13,14 @@ const links = [
 ]
 
 export default function Contact() {
+  const { t } = useTranslation()
+
   return (
     <footer id="contact" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6 lg:px-8">
-        <h2 className="font-mono text-sm text-accent">04. Contato</h2>
+        <h2 className="font-mono text-sm text-accent">{t('contact.heading')}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-text-muted">
-          Aberto a oportunidades em IA aplicada ou backend orientado a dados. Bora conversar.
+          {t('contact.description')}
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -36,7 +39,7 @@ export default function Contact() {
         </div>
 
         <p className="mt-16 font-mono text-xs text-text-muted">
-          © {new Date().getFullYear()} Marcelo Maia. Feito com React &amp; Tailwind CSS.
+          {t('contact.footer', { year: new Date().getFullYear() })}
         </p>
       </div>
     </footer>

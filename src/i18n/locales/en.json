@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "about": "About",
+    "stack": "Stack",
+    "projects": "Projects",
+    "contact": "Contact",
+    "openMenu": "Open menu"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "typewriter": [
+      "Information Systems student",
+      "Backend & APIs with Python",
+      "Learning by building, not by watching",
+      "Currently exploring LLMs and RAG"
+    ],
+    "bio": "Information Systems student from Rio de Janeiro. I work mostly on the backend: Python, APIs and databases — and lately I've been building things with LLMs on top of real data.",
+    "viewProjects": "View projects",
+    "contact": "Contact"
+  },
+  "about": {
+    "heading": "01. About me",
+    "bio": "I'm an Information Systems student from Rio de Janeiro. I work mostly on the backend: Python, APIs and databases. Lately I've been building things with LLMs on top of real data — public data is usually a mess, so most of the work happens before the model gets involved. I learn by building projects and finding out what breaks.",
+    "items": {
+      "building": "an API that pulls official government gazettes, extracts structured data from raw text and answers questions about it through an LLM.",
+      "learning": "async, dependency injection and testing in FastAPI.",
+      "exploring": "LLMs, RAG and vector databases.",
+      "goal": "my first role in applied AI or data-heavy backend."
+    }
+  },
+  "techStack": {
+    "heading": "02. My Tech Stack",
+    "description": "Technologies I use day to day, from backend to databases."
+  },
+  "projects": {
+    "heading": "03. Projects",
+    "description": "Some projects I've been building to learn by doing.",
+    "viewOnGitHub": "View on GitHub →",
+    "status": {
+      "inProgress": "In progress"
+    },
+    "items": {
+      "diario-oficial-rag": {
+        "description": "Question answering over Brazilian official gazettes. The pipeline collects raw publications, pulls structured fields out of them, indexes the text in a vector database and answers questions through an LLM, citing the source publication."
+      },
+      "campo-minado": {
+        "description": "Full Minesweeper implementation in Java with a Swing interface, multiple difficulty modes, match history and a ranking system."
+      }
+    }
+  },
+  "contact": {
+    "heading": "04. Contact",
+    "description": "Open to opportunities in applied AI or data-heavy backend. Let's talk.",
+    "footer": "© {{year}} Marcelo Maia. Built with React & Tailwind CSS."
+  },
+  "language": {
+    "label": "Language",
+    "en": "EN",
+    "pt": "PT"
+  }
+}

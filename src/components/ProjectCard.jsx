@@ -1,4 +1,8 @@
+import { useTranslation } from 'react-i18next'
+
 export default function ProjectCard({ project }) {
+  const { t } = useTranslation()
+
   return (
     <a
       href={project.url}
@@ -10,14 +14,16 @@ export default function ProjectCard({ project }) {
         <h3 className="font-mono text-lg font-semibold text-text group-hover:text-accent">
           {project.name}
         </h3>
-        {project.status && (
+        {project.statusKey && (
           <span className="shrink-0 rounded-full border border-accent/40 bg-accent-dim px-3 py-1 font-mono text-xs text-accent">
-            {project.status}
+            {t(`projects.status.${project.statusKey}`)}
           </span>
         )}
       </div>
 
-      <p className="mt-3 flex-1 text-sm text-text-muted">{project.description}</p>
+      <p className="mt-3 flex-1 text-sm text-text-muted">
+        {t(`projects.items.${project.id}.description`)}
+      </p>
 
       <ul className="mt-5 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
@@ -30,7 +36,9 @@ export default function ProjectCard({ project }) {
         ))}
       </ul>
 
-      <span className="mt-5 font-mono text-sm text-accent">Ver no GitHub →</span>
+      <span className="mt-5 font-mono text-sm text-accent">
+        {t('projects.viewOnGitHub')}
+      </span>
     </a>
   )
 }
