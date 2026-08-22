@@ -17,8 +17,8 @@ export default function Projects() {
       />
 
       <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {projects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
         ))}
       </div>
     </Section>

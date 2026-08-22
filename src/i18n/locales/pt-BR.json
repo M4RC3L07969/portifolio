@@ -22,7 +22,8 @@
     "typewriterFallback": "Estudante de Sistemas de Informação. Backend e APIs com Python. Explorando LLMs e RAG.",
     "bio": "Estudante de Sistemas de Informação no Rio de Janeiro. Trabalho principalmente com backend: Python, APIs e bancos de dados — e ultimamente venho construindo coisas com LLMs em cima de dados reais.",
     "viewProjects": "Ver projetos",
-    "contact": "Contato"
+    "contact": "Contato",
+    "photoAlt": "Marcelo Maia"
   },
   "about": {
     "eyebrow": "01",

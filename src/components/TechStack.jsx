@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { OrbitingCircles } from '@/components/ui/orbiting-circles'
+import Reveal from '@/components/ui/Reveal'
 import Section, { Container } from '@/components/ui/Section'
 import SectionHeading from '@/components/ui/SectionHeading'
 import { techStack } from '@/data/techStack'
@@ -81,7 +82,11 @@ export default function TechStack() {
         ))}
       </ul>
 
-      <div aria-hidden="true" className="mt-16 hidden h-[490px] md:block lg:h-[630px] xl:h-[700px]">
+      <Reveal
+        aria-hidden="true"
+        delay={120}
+        className="mt-16 hidden h-[490px] md:block lg:h-[630px] xl:h-[700px]"
+      >
         <div className="relative mx-auto flex h-[700px] w-[700px] origin-top scale-[0.7] items-center justify-center lg:scale-90 xl:scale-100">
           <svg
             viewBox="-350 -350 700 700"
@@ -121,10 +126,11 @@ export default function TechStack() {
             </OrbitingCircles>
           ))}
         </div>
-      </div>
+      </Reveal>
 
-      <div
+      <Reveal
         aria-hidden="true"
+        delay={120}
         className="relative mt-12 flex flex-col gap-4 overflow-hidden md:hidden"
       >
         <div className="from-bg pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r to-transparent sm:w-32" />
@@ -133,7 +139,7 @@ export default function TechStack() {
         {marqueeRows.map((items, index) => (
           <MarqueeRow key={index} items={items} reverse={index === 1} />
         ))}
-      </div>
+      </Reveal>
     </Section>
   )
 }
