@@ -1,10 +1,15 @@
 {
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo"
+  },
   "nav": {
+    "home": "Voltar ao topo",
     "about": "Sobre",
     "stack": "Stack",
     "projects": "Projetos",
     "contact": "Contato",
-    "openMenu": "Abrir menu"
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
   },
   "hero": {
     "greeting": "Olá, eu sou",
@@ -14,32 +19,53 @@
       "Aprendo construindo, não assistindo",
       "Explorando LLMs e RAG"
     ],
+    "typewriterFallback": "Estudante de Sistemas de Informação. Backend e APIs com Python. Explorando LLMs e RAG.",
     "bio": "Estudante de Sistemas de Informação no Rio de Janeiro. Trabalho principalmente com backend: Python, APIs e bancos de dados — e ultimamente venho construindo coisas com LLMs em cima de dados reais.",
     "viewProjects": "Ver projetos",
     "contact": "Contato"
   },
   "about": {
-    "heading": "01. Sobre mim",
+    "eyebrow": "01",
+    "title": "Sobre mim",
     "bio": "Sou estudante de Sistemas de Informação no Rio de Janeiro. Trabalho principalmente no backend: Python, APIs e bancos de dados. Ultimamente venho construindo coisas com LLMs em cima de dados reais — dado público costuma ser bagunçado, então a maior parte do trabalho acontece antes do modelo entrar em cena. Aprendo construindo projetos e descobrindo o que quebra.",
     "items": {
-      "building": "uma API que coleta diários oficiais do governo, extrai dados estruturados do texto bruto e responde perguntas sobre eles através de um LLM.",
-      "learning": "async, injeção de dependência e testes em FastAPI.",
-      "exploring": "LLMs, RAG e bancos de dados vetoriais.",
-      "goal": "minha primeira oportunidade em IA aplicada ou backend orientado a dados."
+      "building": {
+        "label": "Construindo",
+        "text": "uma API que coleta diários oficiais do governo, extrai dados estruturados do texto bruto e responde perguntas sobre eles através de um LLM."
+      },
+      "learning": {
+        "label": "Aprendendo",
+        "text": "async, injeção de dependência e testes em FastAPI."
+      },
+      "exploring": {
+        "label": "Explorando",
+        "text": "LLMs, RAG e bancos de dados vetoriais."
+      },
+      "goal": {
+        "label": "Objetivo",
+        "text": "minha primeira oportunidade em IA aplicada ou backend orientado a dados."
+      }
     }
   },
   "techStack": {
-    "heading": "02. My Tech Stack",
-    "description": "Tecnologias que uso no dia a dia, de backend a banco de dados."
+    "eyebrow": "02",
+    "title": "Minha stack",
+    "description": "Tecnologias que uso no dia a dia, de backend a banco de dados.",
+    "listLabel": "Tecnologias com que trabalho"
   },
   "projects": {
-    "heading": "03. Projetos",
+    "eyebrow": "03",
+    "title": "Projetos",
     "description": "Alguns projetos que venho construindo para aprender na prática.",
-    "viewOnGitHub": "Ver no GitHub →",
+    "viewOnGitHub": "Ver no GitHub",
+    "cardLabel": "{{name}} — abrir o repositório no GitHub em uma nova aba",
     "status": {
       "inProgress": "Em andamento"
     },
     "items": {
+      "site-hotel": {
+        "description": "Site de reservas de hotel com o fluxo completo: busca de disponibilidade por período e número de hóspedes, página de detalhe de cada acomodação, reserva em etapas e pagamento simulado. Coberto por testes unitários, de integração e ponta a ponta."
+      },
       "diario-oficial-rag": {
         "description": "Question answering sobre diários oficiais do governo brasileiro. O pipeline coleta as publicações, extrai campos estruturados do texto bruto, indexa o conteúdo em um banco vetorial e responde perguntas através de um LLM, citando a publicação de origem."
       },
@@ -49,8 +75,10 @@
     }
   },
   "contact": {
-    "heading": "04. Contato",
+    "eyebrow": "04",
+    "title": "Contato",
     "description": "Aberto a oportunidades em IA aplicada ou backend orientado a dados. Bora conversar.",
+    "linkLabel": "{{name}} — abre em uma nova aba",
     "footer": "© {{year}} Marcelo Maia. Feito com React & Tailwind CSS."
   },
   "language": {

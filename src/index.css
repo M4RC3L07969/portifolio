@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-bg: #0a0a0a;
@@ -8,10 +8,11 @@
   --color-accent-dim: rgba(187, 154, 247, 0.15);
   --color-text: #f5f3f9;
   --color-text-muted: #9b93a8;
-  --color-border: #2a2438;
+  --color-border: #403860;
+  --color-border-strong: #6f6590;
 
-  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
 
   --animate-marquee: marquee 32s linear infinite;
 }
@@ -25,14 +26,6 @@
   }
 }
 
-/*
- * Not routed through Tailwind's `--animate-*` theme token: a custom property
- * declared at :root that itself references a per-element var (--duration) is
- * resolved once at :root (where --duration doesn't exist) and that invalid
- * result is what every element inherits, so `animation: var(--animate-orbit)`
- * silently computed to `none` everywhere. Longhand properties set directly on
- * the rule that targets the element don't have that problem.
- */
 .animate-orbit {
   animation-name: orbit;
   animation-duration: calc(var(--duration) * 1s);
@@ -51,22 +44,12 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  color-scheme: dark;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .animate-orbit {
-    animation: none;
-  }
-
-  .animate-marquee {
-    animation: none;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -79,4 +62,26 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-orbit,
+  .animate-marquee,
+  .animate-pulse {
+    animation: none;
+  }
 }

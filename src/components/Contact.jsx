@@ -1,47 +1,53 @@
 import { useTranslation } from 'react-i18next'
 import { SiGithub, SiGmail } from 'react-icons/si'
 import { FaLinkedin } from 'react-icons/fa6'
+import ActionLink from '@/components/ui/ActionLink'
+import Section from '@/components/ui/Section'
 
 const links = [
-  { label: 'GitHub', href: 'https://github.com/M4RC3L07969', Icon: SiGithub },
+  { name: 'GitHub', href: 'https://github.com/M4RC3L07969', Icon: SiGithub, external: true },
   {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/marcelo-júnior/',
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/marcelo-j%C3%BAnior/',
     Icon: FaLinkedin,
+    external: true,
   },
-  { label: 'Email', href: 'mailto:jrmaia.marcelo@gmail.com', Icon: SiGmail },
+  { name: 'Email', href: 'mailto:jrmaia.marcelo@gmail.com', Icon: SiGmail, external: false },
 ]
 
 export default function Contact() {
   const { t } = useTranslation()
 
   return (
-    <footer id="contact" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6 lg:px-8">
-        <h2 className="font-mono text-sm text-accent">{t('contact.heading')}</h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-text-muted">
-          {t('contact.description')}
+    <Section id="contact" className="border-border border-t">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-accent font-mono text-sm font-medium tracking-[0.2em]">
+          {t('contact.eyebrow')}
         </p>
+        <h2
+          id="contact-title"
+          className="text-text mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+        >
+          {t('contact.title')}
+        </h2>
+        <p className="text-text-muted mt-5 text-lg leading-relaxed">{t('contact.description')}</p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          {links.map(({ label, href, Icon }) => (
-            <a
-              key={label}
+          {links.map(({ name, href, Icon, external }) => (
+            <ActionLink
+              key={name}
               href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 rounded-md border border-border px-5 py-3 font-mono text-sm text-text transition-colors hover:border-accent hover:text-accent"
+              variant="outline"
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noreferrer noopener' : undefined}
+              aria-label={external ? t('contact.linkLabel', { name }) : undefined}
             >
-              <Icon className="text-lg" aria-hidden="true" />
-              {label}
-            </a>
+              <Icon className="text-lg" />
+              {name}
+            </ActionLink>
           ))}
         </div>
-
-        <p className="mt-16 font-mono text-xs text-text-muted">
-          {t('contact.footer', { year: new Date().getFullYear() })}
-        </p>
       </div>
-    </footer>
+    </Section>
   )
 }

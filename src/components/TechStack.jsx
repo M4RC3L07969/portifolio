@@ -1,116 +1,139 @@
-import { useTranslation } from "react-i18next";
-import { OrbitingCircles } from "./ui/orbiting-circles";
-import { techStack } from "../data/techStack";
+import { useTranslation } from 'react-i18next'
+import { OrbitingCircles } from '@/components/ui/orbiting-circles'
+import Section, { Container } from '@/components/ui/Section'
+import SectionHeading from '@/components/ui/SectionHeading'
+import { techStack } from '@/data/techStack'
 
-// Inner → outer rings, item counts add up to techStack.length (3 + 5 + 7 = 15).
-const rings = [
-  { radius: 110, duration: 18, reverse: false, items: techStack.slice(0, 3) },
-  { radius: 210, duration: 26, reverse: true, items: techStack.slice(3, 8) },
-  { radius: 310, duration: 36, reverse: false, items: techStack.slice(8, 15) },
-];
+const ringGeometry = [
+  { radius: 110, duration: 18, reverse: false },
+  { radius: 210, duration: 26, reverse: true },
+  { radius: 310, duration: 36, reverse: false },
+]
+
+function splitAcrossRings(items, geometry) {
+  const totalRadius = geometry.reduce((sum, ring) => sum + ring.radius, 0)
+  const counts = geometry.map((ring) => Math.round((items.length * ring.radius) / totalRadius))
+  const assigned = counts.reduce((sum, count) => sum + count, 0)
+  counts[counts.length - 1] += items.length - assigned
+
+  let offset = 0
+  return geometry.map((ring, index) => {
+    const ringItems = items.slice(offset, offset + counts[index])
+    offset += counts[index]
+    return { ...ring, items: ringItems }
+  })
+}
+
+function splitInHalves(items) {
+  const midpoint = Math.ceil(items.length / 2)
+  return [items.slice(0, midpoint), items.slice(midpoint)]
+}
+
+const rings = splitAcrossRings(techStack, ringGeometry)
+const marqueeRows = splitInHalves(techStack)
 
 function OrbitIcon({ tech }) {
   return (
     <div className="group relative flex h-full w-full items-center justify-center">
-      <tech.Icon className="text-2xl text-accent" aria-hidden="true" />
-      <span className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-surface px-2 py-1 font-mono text-xs text-text opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+      <tech.Icon className="text-accent text-2xl" />
+      <span className="border-border-strong bg-surface text-text pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 rounded-md border px-2 py-1 font-mono text-xs whitespace-nowrap opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
         {tech.name}
       </span>
     </div>
-  );
+  )
 }
-
-const marqueeRows = [techStack.slice(0, 8), techStack.slice(8, 15)];
 
 function MarqueeRow({ items, reverse }) {
   return (
     <div
-      className={`flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none ${reverse ? "[animation-direction:reverse]" : ""}`}
+      className={`animate-marquee flex w-max hover:[animation-play-state:paused] motion-reduce:animate-none ${reverse ? '[animation-direction:reverse]' : ''}`}
     >
-      {[...items, ...items].map((tech, i) => (
+      {[...items, ...items].map((tech, index) => (
         <div
-          key={`${tech.name}-${i}`}
-          className="mx-4 flex w-24 shrink-0 flex-col items-center gap-3 rounded-lg border border-border bg-surface px-4 py-5 sm:w-28"
+          key={`${tech.name}-${index}`}
+          className="border-border bg-surface mx-3 flex w-24 shrink-0 flex-col items-center gap-3 rounded-xl border px-4 py-5 sm:w-28"
         >
-          <tech.Icon
-            className="text-3xl text-accent sm:text-4xl"
-            aria-hidden="true"
-          />
-          <span className="font-mono text-xs text-text-muted">{tech.name}</span>
+          <tech.Icon className="text-accent text-3xl sm:text-4xl" />
+          <span className="text-text-muted font-mono text-xs">{tech.name}</span>
         </div>
       ))}
     </div>
-  );
+  )
 }
 
 export default function TechStack() {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
-    <section id="tech-stack" className="py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-mono text-sm text-accent">
-          {t("techStack.heading")}
-        </h2>
-        <p className="mt-4 max-w-2xl text-lg text-text-muted">
-          {t("techStack.description")}
-        </p>
-      </div>
+    <Section id="tech-stack" bleed>
+      <Container>
+        <SectionHeading
+          id="tech-stack-title"
+          eyebrow={t('techStack.eyebrow')}
+          title={t('techStack.title')}
+          description={t('techStack.description')}
+        />
+      </Container>
 
-      {/* Desktop / tablet: orbital layout (Magic UI's OrbitingCircles) */}
-      <div className="relative mx-auto mt-16 hidden h-[700px] w-[700px] items-center justify-center md:flex">
-        <svg
-          viewBox="-350 -350 700 700"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          aria-hidden="true"
-        >
-          {rings.map((ring) => (
-            <circle
-              key={ring.radius}
-              cx="0"
-              cy="0"
-              r={ring.radius}
-              fill="none"
-              stroke="rgba(255,255,255,0.12)"
-              strokeWidth="1"
-            />
-          ))}
-        </svg>
+      <ul className="sr-only" aria-label={t('techStack.listLabel')}>
+        {techStack.map((tech) => (
+          <li key={tech.name}>{tech.name}</li>
+        ))}
+      </ul>
 
-        <div className="absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-border bg-surface text-center">
-          <span className="font-mono text-3xl font-bold text-text">
-            {techStack.length}
-          </span>
-          <span className="font-mono text-[10px] tracking-wider text-text-muted">
-            TECHS
-          </span>
-        </div>
-
-        {rings.map((ring) => (
-          <OrbitingCircles
-            key={ring.radius}
-            radius={ring.radius}
-            duration={ring.duration}
-            reverse={ring.reverse}
-            iconSize={56}
-            path={false}
-            className="border border-border bg-surface shadow-lg transition-colors hover:z-10 hover:border-accent"
+      <div aria-hidden="true" className="mt-16 hidden h-[490px] md:block lg:h-[630px] xl:h-[700px]">
+        <div className="relative mx-auto flex h-[700px] w-[700px] origin-top scale-[0.7] items-center justify-center lg:scale-90 xl:scale-100">
+          <svg
+            viewBox="-350 -350 700 700"
+            className="pointer-events-none absolute inset-0 h-full w-full"
           >
-            {ring.items.map((tech) => (
-              <OrbitIcon key={tech.name} tech={tech} />
+            {rings.map((ring) => (
+              <circle
+                key={ring.radius}
+                cx="0"
+                cy="0"
+                r={ring.radius}
+                fill="none"
+                stroke="var(--color-border-strong)"
+                strokeWidth="1"
+              />
             ))}
-          </OrbitingCircles>
-        ))}
+          </svg>
+
+          <div className="border-border-strong bg-surface absolute top-1/2 left-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border text-center">
+            <span className="text-text font-mono text-3xl font-bold">{techStack.length}</span>
+            <span className="text-text-muted font-mono text-[10px] tracking-[0.2em]">TECHS</span>
+          </div>
+
+          {rings.map((ring) => (
+            <OrbitingCircles
+              key={ring.radius}
+              radius={ring.radius}
+              duration={ring.duration}
+              reverse={ring.reverse}
+              iconSize={56}
+              path={false}
+              className="border-border-strong bg-surface hover:border-accent border shadow-lg transition-colors hover:z-10"
+            >
+              {ring.items.map((tech) => (
+                <OrbitIcon key={tech.name} tech={tech} />
+              ))}
+            </OrbitingCircles>
+          ))}
+        </div>
       </div>
 
-      <div className="relative mt-12 flex flex-col gap-4 overflow-hidden md:hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-bg to-transparent sm:w-32" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-bg to-transparent sm:w-32" />
+      <div
+        aria-hidden="true"
+        className="relative mt-12 flex flex-col gap-4 overflow-hidden md:hidden"
+      >
+        <div className="from-bg pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r to-transparent sm:w-32" />
+        <div className="from-bg pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l to-transparent sm:w-32" />
 
-        {marqueeRows.map((items, i) => (
-          <MarqueeRow key={i} items={items} reverse={i === 1} />
+        {marqueeRows.map((items, index) => (
+          <MarqueeRow key={index} items={items} reverse={index === 1} />
         ))}
       </div>
-    </section>
-  );
+    </Section>
+  )
 }

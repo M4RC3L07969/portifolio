@@ -1,8 +1,11 @@
-import i18n from "i18next";
-import { initReactI18next } from "react-i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
-import en from "./locales/en.json";
-import ptBR from "./locales/pt-BR.json";
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next'
+import LanguageDetector from 'i18next-browser-languagedetector'
+import en from '@/i18n/locales/en.json'
+import ptBR from '@/i18n/locales/pt-BR.json'
+
+export const DEFAULT_LANGUAGE = 'en'
+export const SUPPORTED_LANGUAGES = ['en', 'pt-BR']
 
 i18n
   .use(LanguageDetector)
@@ -10,24 +13,28 @@ i18n
   .init({
     resources: {
       en: { translation: en },
-      pt: { translation: ptBR },
+      'pt-BR': { translation: ptBR },
     },
-    supportedLngs: ["en", "pt"],
-    nonExplicitSupportedLngs: true,
-    fallbackLng: "en",
+    supportedLngs: SUPPORTED_LANGUAGES,
+    fallbackLng: {
+      pt: ['pt-BR'],
+      'pt-PT': ['pt-BR'],
+      default: [DEFAULT_LANGUAGE],
+    },
+    load: 'currentOnly',
     detection: {
-      order: ["localStorage", "navigator"],
-      caches: ["localStorage"],
-      lookupLocalStorage: "lang",
+      order: ['localStorage', 'navigator'],
+      caches: ['localStorage'],
+      lookupLocalStorage: 'lang',
     },
     interpolation: { escapeValue: false },
-  });
+  })
 
-const syncHtmlLang = (lng) => {
-  document.documentElement.lang = lng;
-};
+const syncHtmlLang = (language) => {
+  document.documentElement.lang = language
+}
 
-syncHtmlLang(i18n.language);
-i18n.on("languageChanged", syncHtmlLang);
+syncHtmlLang(i18n.resolvedLanguage ?? i18n.language)
+i18n.on('languageChanged', syncHtmlLang)
 
-export default i18n;
+export default i18n

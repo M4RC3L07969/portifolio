@@ -1,10 +1,15 @@
 {
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
   "nav": {
+    "home": "Back to top",
     "about": "About",
     "stack": "Stack",
     "projects": "Projects",
     "contact": "Contact",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "greeting": "Hi, I'm",
@@ -14,32 +19,53 @@
       "Learning by building, not by watching",
       "Currently exploring LLMs and RAG"
     ],
+    "typewriterFallback": "Information Systems student. Backend and APIs with Python. Currently exploring LLMs and RAG.",
     "bio": "Information Systems student from Rio de Janeiro. I work mostly on the backend: Python, APIs and databases — and lately I've been building things with LLMs on top of real data.",
     "viewProjects": "View projects",
     "contact": "Contact"
   },
   "about": {
-    "heading": "01. About me",
+    "eyebrow": "01",
+    "title": "About me",
     "bio": "I'm an Information Systems student from Rio de Janeiro. I work mostly on the backend: Python, APIs and databases. Lately I've been building things with LLMs on top of real data — public data is usually a mess, so most of the work happens before the model gets involved. I learn by building projects and finding out what breaks.",
     "items": {
-      "building": "an API that pulls official government gazettes, extracts structured data from raw text and answers questions about it through an LLM.",
-      "learning": "async, dependency injection and testing in FastAPI.",
-      "exploring": "LLMs, RAG and vector databases.",
-      "goal": "my first role in applied AI or data-heavy backend."
+      "building": {
+        "label": "Building",
+        "text": "an API that pulls official government gazettes, extracts structured data from raw text and answers questions about it through an LLM."
+      },
+      "learning": {
+        "label": "Learning",
+        "text": "async, dependency injection and testing in FastAPI."
+      },
+      "exploring": {
+        "label": "Exploring",
+        "text": "LLMs, RAG and vector databases."
+      },
+      "goal": {
+        "label": "Goal",
+        "text": "my first role in applied AI or data-heavy backend."
+      }
     }
   },
   "techStack": {
-    "heading": "02. My Tech Stack",
-    "description": "Technologies I use day to day, from backend to databases."
+    "eyebrow": "02",
+    "title": "Tech stack",
+    "description": "Technologies I use day to day, from backend to databases.",
+    "listLabel": "Technologies I work with"
   },
   "projects": {
-    "heading": "03. Projects",
+    "eyebrow": "03",
+    "title": "Projects",
     "description": "Some projects I've been building to learn by doing.",
-    "viewOnGitHub": "View on GitHub →",
+    "viewOnGitHub": "View on GitHub",
+    "cardLabel": "{{name}} — open the repository on GitHub in a new tab",
     "status": {
       "inProgress": "In progress"
     },
     "items": {
+      "site-hotel": {
+        "description": "A hotel booking site with the full reservation flow: availability search by date range and guest count, a detail page per room, a multi-step checkout and simulated payment. Covered by unit, integration and end-to-end tests."
+      },
       "diario-oficial-rag": {
         "description": "Question answering over Brazilian official gazettes. The pipeline collects raw publications, pulls structured fields out of them, indexes the text in a vector database and answers questions through an LLM, citing the source publication."
       },
@@ -49,8 +75,10 @@
     }
   },
   "contact": {
-    "heading": "04. Contact",
+    "eyebrow": "04",
+    "title": "Contact",
     "description": "Open to opportunities in applied AI or data-heavy backend. Let's talk.",
+    "linkLabel": "{{name}} — opens in a new tab",
     "footer": "© {{year}} Marcelo Maia. Built with React & Tailwind CSS."
   },
   "language": {
