@@ -6,6 +6,7 @@ import TechStack from '@/components/TechStack'
 import Projects from '@/components/Projects'
 import Contact from '@/components/Contact'
 import SiteFooter from '@/components/SiteFooter'
+import BackToTop from '@/components/ui/BackToTop'
 
 export default function App() {
   const { t } = useTranslation()
@@ -30,6 +31,7 @@ export default function App() {
       </main>
 
       <SiteFooter />
+      <BackToTop />
     </>
   )
 }

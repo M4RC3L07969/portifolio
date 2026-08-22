@@ -123,6 +123,16 @@
   }
 }
 
+.scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
+}
+
 .pointer-glow {
   position: absolute;
   inset: 0 0 -12rem;
@@ -164,6 +174,11 @@ body {
 
 [id] {
   scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 :focus-visible {

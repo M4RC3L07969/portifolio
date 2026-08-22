@@ -1,20 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import ScrollProgress from '@/components/ui/ScrollProgress'
 import { Container } from '@/components/ui/Section'
+import { useActiveSection } from '@/hooks/useActiveSection'
+import { useScrolledPast } from '@/hooks/useScrolledPast'
 import { cn } from '@/lib/utils'
 
 const links = [
-  { href: '#about', key: 'nav.about' },
-  { href: '#tech-stack', key: 'nav.stack' },
-  { href: '#projects', key: 'nav.projects' },
-  { href: '#contact', key: 'nav.contact' },
+  { id: 'about', key: 'nav.about' },
+  { id: 'tech-stack', key: 'nav.stack' },
+  { id: 'projects', key: 'nav.projects' },
+  { id: 'contact', key: 'nav.contact' },
 ]
+
+const sectionIds = links.map((link) => link.id)
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { t } = useTranslation()
   const toggleRef = useRef(null)
+  const active = useActiveSection(sectionIds)
+  const scrolled = useScrolledPast(8)
 
   useEffect(() => {
     if (!open) return
@@ -29,8 +36,25 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [open])
 
+  useEffect(() => {
+    const outside = [document.getElementById('main'), document.querySelector('footer')]
+
+    for (const element of outside) {
+      if (!element) continue
+      if (open) element.setAttribute('inert', '')
+      else element.removeAttribute('inert')
+    }
+
+    return () => outside.forEach((element) => element?.removeAttribute('inert'))
+  }, [open])
+
   return (
-    <header className="border-border bg-bg/85 sticky top-0 z-50 border-b backdrop-blur">
+    <header
+      className={cn(
+        'sticky top-0 z-50 border-b transition-colors duration-300',
+        scrolled || open ? 'border-border bg-bg/85 backdrop-blur' : 'border-transparent',
+      )}
+    >
       <Container>
         <nav aria-label={t('nav.home')}>
           <div className="flex items-center justify-between py-4">
@@ -43,10 +67,17 @@ export default function Navbar() {
             </a>
 
             <div className="hidden items-center gap-8 md:flex">
-              <ul className="text-text-muted flex gap-8 font-mono text-sm">
+              <ul className="flex gap-8 font-mono text-sm">
                 {links.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href} className="hover:text-accent transition-colors">
+                  <li key={link.id}>
+                    <a
+                      href={`#${link.id}`}
+                      aria-current={active === link.id ? 'location' : undefined}
+                      className={cn(
+                        'hover:text-accent transition-colors',
+                        active === link.id ? 'text-accent' : 'text-text-muted',
+                      )}
+                    >
                       {t(link.key)}
                     </a>
                   </li>
@@ -86,13 +117,17 @@ export default function Navbar() {
           </div>
 
           <div id="mobile-menu" hidden={!open} className="border-border border-t pb-4 md:hidden">
-            <ul className="text-text-muted flex flex-col font-mono text-sm">
+            <ul className="flex flex-col font-mono text-sm">
               {links.map((link) => (
-                <li key={link.href}>
+                <li key={link.id}>
                   <a
-                    href={link.href}
+                    href={`#${link.id}`}
                     onClick={() => setOpen(false)}
-                    className="hover:text-accent block py-3 transition-colors"
+                    aria-current={active === link.id ? 'location' : undefined}
+                    className={cn(
+                      'hover:text-accent block py-3 transition-colors',
+                      active === link.id ? 'text-accent' : 'text-text-muted',
+                    )}
                   >
                     {t(link.key)}
                   </a>
@@ -105,6 +140,8 @@ export default function Navbar() {
           </div>
         </nav>
       </Container>
+
+      <ScrollProgress />
     </header>
   )
 }

@@ -30,11 +30,15 @@ i18n
     interpolation: { escapeValue: false },
   })
 
-const syncHtmlLang = (language) => {
+const syncDocument = (language) => {
   document.documentElement.lang = language
+  document.title = i18n.t('meta.title')
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', i18n.t('meta.description'))
 }
 
-syncHtmlLang(i18n.resolvedLanguage ?? i18n.language)
-i18n.on('languageChanged', syncHtmlLang)
+syncDocument(i18n.resolvedLanguage ?? i18n.language)
+i18n.on('languageChanged', syncDocument)
 
 export default i18n

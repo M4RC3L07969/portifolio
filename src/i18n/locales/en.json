@@ -1,6 +1,11 @@
 {
+  "meta": {
+    "title": "Marcelo Maia — Backend & Applied AI",
+    "description": "Information Systems student from Rio de Janeiro working on Python backends, APIs and LLM-powered data pipelines. Projects, tech stack and contact."
+  },
   "a11y": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "backToTop": "Back to top"
   },
   "nav": {
     "home": "Back to top",
@@ -80,7 +85,9 @@
     "title": "Contact",
     "description": "Open to opportunities in applied AI or data-heavy backend. Let's talk.",
     "linkLabel": "{{name}} — opens in a new tab",
-    "footer": "© {{year}} Marcelo Maia. Built with React & Tailwind CSS."
+    "footer": "© {{year}} Marcelo Maia. Built with React & Tailwind CSS.",
+    "copyEmail": "Copy the email address {{address}} to the clipboard",
+    "copied": "Copied!"
   },
   "language": {
     "label": "Language",
